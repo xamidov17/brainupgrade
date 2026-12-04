@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>RaqamTop — Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b31;--panel2:#192541;--line:#2a3858;--text:#f2f5ff;--muted:#9aa9c7;--blue:#8da8ff;--cyan:#68e0dc;--green:#65e0a3;--red:#ff829d;--gold:#ffd477}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#263b70 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;padding:24px 16px 50px}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;font-weight:750;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#091226;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#263653;color:var(--text);border:1px solid #3b4d70}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.wrap{max-width:1050px;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.15rem;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8da8ff,#68e0dc);color:#0b1020;font-size:22px;box-shadow:0 8px 30px #688cff44}.top-actions{display:flex;gap:8px}
+.hero{text-align:center;margin:20px 0 28px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #42557c;border-radius:99px;color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:15px 0 10px;letter-spacing:-2px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px;align-items:start}.panel{background:linear-gradient(160deg,#17223b,#11192c);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}.panel h2{margin:0 0 15px;font-size:1.1rem}.hidden{display:none!important}
+.login-row{display:flex;gap:10px}.input{width:100%;min-width:0;padding:13px 14px;border:1px solid #354666;border-radius:12px;background:#0d1528;color:var(--text);outline:none}.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #8da8ff22}.sub{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.badge{padding:6px 10px;border-radius:99px;background:#263653;color:var(--cyan);font-size:.78rem;font-weight:800}.player{color:var(--muted);font-size:.9rem}.number-area{text-align:center;padding:25px 12px 18px}.number-label{color:var(--muted);font-size:.85rem}.range-number{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;letter-spacing:-1.5px;margin:5px 0}.range-track{height:9px;background:#2a3858;border-radius:99px;overflow:hidden;margin:14px 0 8px}.range-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .25s}.range-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.guess-row{display:flex;gap:10px;margin-top:17px}.guess-row input{text-align:center;font-size:1.1rem;font-weight:800}.feedback{min-height:48px;display:grid;place-items:center;text-align:center;font-weight:750;font-size:1.05rem;margin:8px 0}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.game-tools{display:flex;gap:9px;flex-wrap:wrap}.game-tools button{flex:1}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.metric{background:#0e172a;border:1px solid #293958;border-radius:14px;padding:12px;text-align:center}.metric strong{display:block;font-size:1.35rem}.metric span{color:var(--muted);font-size:.75rem}
+.side{display:grid;gap:18px}
+.progress-card{margin-top:14px;background:#0e172a;border:1px solid #293958;border-radius:16px;padding:14px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.rank-name{font-weight:850;color:var(--gold)}
+.xp-label{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.xp-track{height:10px;background:#2a3858;border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd477,#68e0dc);border-radius:99px;transition:width .35s}
+.progress-bottom{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.75rem;margin-top:7px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0e172a;border:1px solid #293958;border-radius:14px;padding:13px}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.78rem}.tabs{display:flex;gap:7px;margin-bottom:12px}.tab{padding:8px 11px;background:#0e172a;color:var(--muted);border:1px solid var(--line);font-size:.82rem}.tab.active{background:#344a76;color:white;border-color:#536da5}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #2a3858;font-size:.87rem}th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.6px}td:first-child{color:var(--gold);font-weight:900;width:35px}.empty{text-align:center;color:var(--muted);padding:18px}.status{font-size:.8rem;color:var(--muted);min-height:20px;margin:10px 0}.note{font-size:.78rem;color:var(--muted);margin:12px 0 0}.footer{text-align:center;color:#71809e;font-size:.78rem;margin-top:25px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#263653;border:1px solid #526b9c;color:white;padding:11px 16px;border-radius:12px;transition:.25s;z-index:5}#toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:4;animation:fall 2.4s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}
+@media(max-width:520px){body{padding:15px 11px 35px}.topbar{margin-bottom:20px}.hero{margin:12px 0 20px}.panel{padding:17px;border-radius:18px}.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}.login-row,.guess-row{flex-direction:column}.login-row button,.guess-row button{width:100%}.metrics{gap:6px}.metric{padding:10px 5px}}
+#startBtn{width:100%;margin-top:17px}
+body[data-theme=light]{color-scheme:light;--bg:#eef2fb;--line:#c9d4ea;--text:#17233c;--muted:#4f5f80;--blue:#3a5bd0;--cyan:#0b7a76;--green:#127a4b;--red:#b8264a;--gold:#8a5a00;background:radial-gradient(ellipse at 50% -10%,#dbe7ff 0,transparent 48%),var(--bg)}
+body[data-theme=light] .panel{background:#fff;box-shadow:0 12px 35px #2a3f7a14}
+body[data-theme=light] :is(.input,.metric,.stat,.progress-card){background:#f3f6fc;border-color:var(--line);color:var(--text)}
+body[data-theme=light] .input:focus{border-color:var(--blue)}
+body[data-theme=light] :is(.range-track,.xp-track){background:#dbe3f3}
+body[data-theme=light] :is(th,td){border-color:var(--line)}
+body[data-theme=light] button{color:#fff}
+body[data-theme=light] :is(.secondary,.ghost,.tab,.badge){background:#e8eefb;border-color:var(--line);color:var(--text)}
+body[data-theme=light] .tab.active{background:#3a5bd0;border-color:#3a5bd0;color:#fff}
+body[data-theme=light] .footer{color:var(--muted)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:720px;margin:auto}
+.choice{display:grid;gap:8px;justify-items:center;text-align:center;padding:30px 20px;background:linear-gradient(160deg,#17223b,#11192c);color:var(--text);border:1px solid var(--line);border-radius:22px}
+.choice .icon{font-size:3.5rem}.choice strong{font-size:1.3rem}.choice small{color:var(--muted);font-weight:500;font-size:.9rem}
+.mem-pictures{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px;min-height:140px;margin:14px 0}
+.mem-card{display:grid;justify-items:center;align-content:center;gap:4px;min-width:84px;padding:10px;border:1px solid var(--line);border-radius:16px;font-size:3rem;line-height:1.2}
+.mem-card small{font-size:.85rem;font-weight:800}
+.mem-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:10px}
+.mem-form button{width:100%}
+body[data-theme=light] .choice{background:#fff;color:var(--text)}
+@media(max-width:520px){.menu{grid-template-columns:1fr}.brand{font-size:.9rem;gap:8px}.top-actions{gap:5px}.top-actions button{padding:9px 10px;font-size:.8rem}.brand>span>span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <div class="brand"><div class="logo">🎯</div><span>RAQAMTOP <span style="color:var(--cyan)">/ CHALLENGE</span></span></div>
+    <div class="top-actions"><button class="ghost hidden" id="menuBtn" type="button">☰ Menyu</button><button class="ghost" id="soundBtn" type="button" title="Ovoz">🔊 Ovoz</button><button class="ghost" id="themeBtn" type="button" title="Rang rejimi">◐</button></div>
+  </nav>
+  <header class="hero">
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1><span id="heroA"></span><br><span style="background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;color:transparent" id="heroB"></span></h1>
+    <p id="heroText"></p>
+  </header>
+
+  <section class="menu" id="menu">
+    <button type="button" class="choice" id="pickNumber"><span class="icon">🎯</span><strong>RaqamTop</strong><small>1 dan 100 gacha yashirin sonni top.</small></button>
+    <button type="button" class="choice" id="pickMemory"><span class="icon">🧠</span><strong>Xotira o‘yini</strong><small>Rasmlarni 5 soniyada eslab qol va nomlarini yoz.</small></button>
+  </section>
+
+  <section class="panel hidden" id="loginPanel">
+    <h2>🚀 O‘yinga kirish</h2>
+    <div class="login-row"><input class="input" id="username" maxlength="20" placeholder="Username (3–20 belgi)" autocomplete="nickname"><button id="enterBtn">Boshlash →</button></div>
+    <p class="sub">Profil nomi shu qurilmada eslab qolinadi. Parol talab qilinmaydi.</p>
+  </section>
+
+  <div class="layout hidden" id="app">
+    <section class="panel">
+      <div class="game-head"><div><div class="player" id="playerLabel">O‘yinchi</div><h2 style="margin:3px 0 0">Yashirin son</h2></div><span class="badge" id="modeBadge">🎲 CLASSIC</span></div>
+      <div class="number-area">
+        <div class="number-label">Yashirin son quyidagi oraliqda</div>
+        <div class="range-number" id="rangeText">1 – 100</div>
+        <div class="range-track"><div class="range-fill" id="rangeFill"></div></div>
+        <div class="range-caption"><span id="lowText">MIN: 1</span><span id="highText">MAX: 100</span></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong id="attemptMetric">0</strong><span>URINISHLAR</span></div>
+        <div class="metric"><strong id="timeMetric">0.0s</strong><span>VAQT</span></div>
+        <div class="metric"><strong id="hintMetric">2</strong><span>MASLAHAT</span></div>
+      </div>
+      <button type="button" id="startBtn" class="hidden">▶ O‘yinni boshlash</button>
+      <form class="guess-row" id="guessForm"><input class="input" id="guessInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Taxminiy son..." aria-label="Taxminiy son"><button id="guessBtn">Tekshirish</button></form>
+      <div class="feedback" id="feedback" aria-live="polite">Sonni kiriting va tekshiring.</div>
+      <div class="game-tools"><button class="secondary" id="hintBtn" type="button">💡 Maslahat (2)</button><button class="secondary" id="newBtn" type="button">↻ Yangi o‘yin</button><button class="ghost" id="renameBtn" type="button">✎ Ismni o‘zgartirish</button></div>
+      <p class="note">Maslahatdan foydalanish 1 ta qo‘shimcha urinish sifatida hisoblanadi.</p>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>👤 Mening statistikam</h2>
+        <div class="progress-card">
+          <div class="progress-top"><span class="rank-name" id="rankName">🌱 Yangi boshlovchi</span><span class="xp-label" id="levelLabel">LEVEL 1</span></div>
+          <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+          <div class="progress-bottom"><span id="xpText">0 XP</span><span id="nextXpText">Keyingi bosqich: 100 XP</span></div>
+        </div>
+        <div class="stat-grid" style="margin-top:12px">
+          <div class="stat"><strong id="gamesStat">0</strong><span>O‘yinlar</span></div>
+          <div class="stat"><strong id="winsStat">0</strong><span>G‘alabalar</span></div>
+          <div class="stat"><strong id="bestStat">—</strong><span>Eng yaxshi urinish</span></div>
+          <div class="stat"><strong id="fastStat">—</strong><span>Eng tez vaqt</span></div>
+        </div>
+        <p class="note">Statistika va XP hozircha shu brauzerda saqlanadi.</p>
+      </section>
+      <section class="panel">
+        <div class="game-head"><h2>🏆 Global reyting</h2><button class="ghost" id="refreshBtn" type="button">⟳</button></div>
+        <div class="tabs"><button class="tab active" data-sort="attempts" type="button">Kam urinish</button><button class="tab" data-sort="time" type="button">Tez vaqt</button></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>O‘yinchi</th><th>Urinish</th><th>Vaqt</th></tr></thead><tbody id="leaderboard"><tr><td colspan="4" class="empty">Yuklanmoqda...</td></tr></tbody></table></div>
+        <p class="status" id="status"></p>
+        <p class="note">Global reyting Supabase orqali yangilanadi. XP va bosqichlar hozircha qurilmangizda saqlanadi.</p>
+      </section>
+    </aside>
+  </div>
+  <div class="layout hidden" id="memApp">
+    <section class="panel">
+      <div class="game-head"><div><div class="player" id="memPlayer"></div><h2 style="margin:3px 0 0">Xotira o‘yini</h2></div><span class="badge" id="memLevel">1-BOSQICH</span></div>
+      <p class="sub">Rasmlar 5 soniya ko‘rinadi, keyin nomlarini yozasiz. Har bosqichda bitta rasm qo‘shiladi. Bitta xato bo‘lsa, o‘yin tugaydi.</p>
+      <div class="mem-pictures" id="memPictures"></div>
+      <form class="mem-form hidden" id="memForm"><div class="mem-inputs" id="memInputs"></div><button>Tekshirish</button></form>
+      <div class="feedback" id="memFeedback" aria-live="polite"></div>
+      <div class="game-tools"><button type="button" id="memStart">▶ Boshlash</button><button type="button" class="ghost" id="memRename">✎ Ismni o‘zgartirish</button></div>
+      <p class="note" id="memXp"></p>
+    </section>
+    <aside class="side">
+      <section class="panel">
+        <h2>🏆 Xotira reytingi</h2>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>O‘yinchi</th><th>Rasm</th></tr></thead><tbody id="memBoard"></tbody></table></div>
+        <p class="status" id="memStatus"></p>
+      </section>
+    </aside>
+  </div>
+  <div class="footer">RAQAMTOP CHALLENGE · THINK FAST, PLAY SMART</div>
+</div>
+<div id="toast"></div>
+<script>
+const SUPABASE_URL="https://jjaktwqekicejluyejkq.supabase.co";
+const SUPABASE_KEY="sb_publishable_AB_SjHHLfWbhYmiwwsA3Jg_j1UFyU-S";
+const TABLE_URL=`${SUPABASE_URL}/rest/v1/leaderboard`;
+const $=id=>document.getElementById(id);
+let username=localStorage.getItem("rt_username")||"",secret=0,attempts=0,low=1,high=100,hints=2,startedAt=0,finished=false,timer=null,sound=true,sortMode="attempts",rows=[];
+function apiHeaders(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":`Bearer ${SUPABASE_KEY}`,...extra}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function beep(freq=520,duration=.09){if(!sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.value=.045;o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch(e){}}
+function feedback(text,type=""){const el=$("feedback");el.textContent=text;el.className="feedback "+type}
+function stats(){const s=JSON.parse(localStorage.getItem("rt_stats")||'{"games":0,"wins":0,"best":0,"fast":0}');$("gamesStat").textContent=s.games;$("winsStat").textContent=s.wins;$("bestStat").textContent=s.best?s.best+" ta":"—";$("fastStat").textContent=s.fast?(s.fast/1000).toFixed(2)+"s":"—"}
+const ranks=[
+  {xp:0,name:"🌱 Yangi boshlovchi"},
+  {xp:100,name:"🎯 Nishonga intiluvchi"},
+  {xp:250,name:"⚡ Tezkor o‘yinchi"},
+  {xp:450,name:"🧠 Mantiq ustasi"},
+  {xp:700,name:"🔥 Tajribali"},
+  {xp:1000,name:"💎 Ekspert"},
+  {xp:1400,name:"👑 Usta"},
+  {xp:1850,name:"🏆 Chempion"},
+  {xp:2400,name:"🚀 Afsona"},
+  {xp:3000,name:"🌟 RaqamTop afsonasi"}
+];
+function getProgress(){return JSON.parse(localStorage.getItem("rt_progress")||'{"xp":0,"wins":0}')}
+function renderProgress(){
+  const p=getProgress();let idx=0;
+  for(let i=0;i<ranks.length;i++){if(p.xp>=ranks[i].xp)idx=i}
+  const current=ranks[idx],next=ranks[idx+1];
+  $("rankName").textContent=current.name;$("levelLabel").textContent="LEVEL "+(idx+1);
+  $("xpText").textContent=p.xp+" XP";
+  if(next){const span=next.xp-current.xp,earned=p.xp-current.xp;$("xpFill").style.width=Math.min(100,earned/span*100)+"%";$("nextXpText").textContent=(next.xp-p.xp)+" XP keyingi bosqichgacha"}
+  else{$("xpFill").style.width="100%";$("nextXpText").textContent="Eng yuqori bosqichga yetdingiz!"}
+}
+function awardXP(ms){
+  const p=getProgress();const gained=50+Math.max(0,10-attempts)*5+(ms<15000?20:ms<30000?10:0);
+  p.xp+=gained;p.wins++;localStorage.setItem("rt_progress",JSON.stringify(p));renderProgress();
+  toast("+"+gained+" XP qo‘shildi! ✨");
+}
+function countGame(){const s=JSON.parse(localStorage.getItem("rt_stats")||'{"games":0,"wins":0,"best":0,"fast":0}');s.games++;localStorage.setItem("rt_stats",JSON.stringify(s));stats()}
+function saveStats(ms){const s=JSON.parse(localStorage.getItem("rt_stats")||'{"games":0,"wins":0,"best":0,"fast":0}');s.wins++;s.best=s.best?Math.min(s.best,attempts):attempts;s.fast=s.fast?Math.min(s.fast,ms):ms;localStorage.setItem("rt_stats",JSON.stringify(s));stats()}
+function draw(){const width=Math.max(0,((high-low+1)/100)*100);$("rangeFill").style.width=width+"%";$("rangeText").textContent=low+" – "+high;$("lowText").textContent="MIN: "+low;$("highText").textContent="MAX: "+high;$("attemptMetric").textContent=attempts;$("hintMetric").textContent=hints}
+function updateClock(){if(!finished)$("timeMetric").textContent=((performance.now()-startedAt)/1000).toFixed(1)+"s"}
+function waitStart(){clearInterval(timer);finished=true;attempts=0;low=1;high=100;hints=2;draw();$("timeMetric").textContent="0.0s";$("guessInput").disabled=$("guessBtn").disabled=$("hintBtn").disabled=true;$("startBtn").classList.remove("hidden");feedback("Tayyor bo‘lsangiz, o‘yinni boshlang.")}
+function startGame(){$("startBtn").classList.add("hidden");secret=Math.floor(Math.random()*100)+1;attempts=0;low=1;high=100;hints=2;finished=false;startedAt=performance.now();clearInterval(timer);timer=setInterval(updateClock,100);$("guessInput").disabled=false;$("guessBtn").disabled=false;$("hintBtn").disabled=false;$("guessInput").value="";$("hintBtn").textContent="💡 Maslahat (2)";$("modeBadge").textContent="🎲 CLASSIC";feedback("Sonni kiriting va tekshiring.");$("timeMetric").textContent="0.0s";draw();$("guessInput").focus()}
+function confetti(){for(let i=0;i<55;i++){const e=document.createElement("i");e.className="confetti";e.style.left=Math.random()*100+"vw";e.style.background=["#8da8ff","#68e0dc","#65e0a3","#ffd477","#ff829d"][i%5];e.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}}
+let loadSeq=0;
+async function loadLeaderboard(){const seq=++loadSeq,order=sortMode==="time"?"time_ms.asc,attempts.asc":"attempts.asc,time_ms.asc";$("leaderboard").innerHTML='<tr><td colspan="4" class="empty">Yuklanmoqda...</td></tr>';try{const r=await fetch(`${TABLE_URL}?select=username,attempts,time_ms,created_at&order=${order}&limit=100`,{headers:apiHeaders()});if(!r.ok)throw Error(await r.text()||r.status);const data=await r.json();if(seq!==loadSeq)return;rows=data;renderLeaderboard();$("status").textContent=rows.length?"Top "+rows.length+" natija":"Hozircha natija yo‘q."}catch(e){if(seq!==loadSeq)return;$("leaderboard").innerHTML='<tr><td colspan="4" class="empty">Reyting yuklanmadi.</td></tr>';$("status").textContent="Supabase xatosi: "+e.message}}
+function renderLeaderboard(){const sorted=[...rows].sort((a,b)=>sortMode==="time"?(a.time_ms-b.time_ms||a.attempts-b.attempts):(a.attempts-b.attempts||a.time_ms-b.time_ms));$("leaderboard").innerHTML="";if(!sorted.length){$("leaderboard").innerHTML='<tr><td colspan="4" class="empty">Birinchi natijani sen kirit!</td></tr>';return}sorted.slice(0,20).forEach((p,i)=>{const tr=document.createElement("tr");[String(i+1),p.username,String(p.attempts),(p.time_ms/1000).toFixed(2)+"s"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});$("leaderboard").appendChild(tr)})}
+async function saveScore(){const ms=Math.max(0,Math.round(performance.now()-startedAt));saveStats(ms);$("status").textContent="Natija saqlanmoqda...";try{const r=await fetch(TABLE_URL,{method:"POST",headers:apiHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({username,attempts,time_ms:ms})});if(!r.ok)throw Error(await r.text()||r.status);$("status").textContent="Natija global reytingga qo‘shildi!";await loadLeaderboard();toast("Natija saqlandi 🏆")}catch(e){$("status").textContent="Saqlash xatosi: "+e.message}}
+$("enterBtn").addEventListener("click",()=>{const n=$("username").value.trim();if(n.length<3||n.length>20){$("username").setCustomValidity("Username 3–20 belgidan iborat bo‘lsin.");$("username").reportValidity();$("username").setCustomValidity("");return}username=n;localStorage.setItem("rt_username",n);openGame(currentGame,true)});
+$("username").value=username;
+$("username").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("enterBtn").click()}});
+$("renameBtn").addEventListener("click",()=>showLogin("number"));
+$("startBtn").addEventListener("click",startGame);
+$("guessForm").addEventListener("submit",async e=>{e.preventDefault();if(finished)return;const raw=$("guessInput").value.trim(),g=Number(raw);if(!/^\d+$/.test(raw)||g<low||g>high||g>100){feedback(`Faqat ${low}–${high} oralig‘idagi butun sonni kiriting.`,"bad");beep(180);return}attempts++;if(attempts===1)countGame();$("guessInput").value="";if(g<secret){low=g+1;feedback("📈 Kichik! Kattaroq sonni sinab ko‘ring.","bad");beep(280)}else if(g>secret){high=g-1;feedback("📉 Katta! Kichikroq sonni sinab ko‘ring.","bad");beep(280)}else{finished=true;clearInterval(timer);const sec=((performance.now()-startedAt)/1000).toFixed(2);$("timeMetric").textContent=sec+"s";feedback(`🎉 Ajoyib! ${secret} sonini ${attempts} urinishda topdingiz!`,"good");$("guessInput").disabled=true;$("guessBtn").disabled=true;$("hintBtn").disabled=true;beep(780,.2);confetti();awardXP(Math.round(performance.now()-startedAt));draw();await saveScore()}draw();if(!finished)$("guessInput").focus()});
+$("hintBtn").addEventListener("click",()=>{if(finished||hints<=0)return;hints--;attempts++;if(attempts===1)countGame();const digitSum=[...String(secret)].reduce((a,d)=>a+Number(d),0);const clue=hints===1?(secret%2===0?"Yashirin son juft son.":"Yashirin son toq son."):`Sonning raqamlari yig‘indisi ${digitSum} ga teng.`;if(hints===0)$("hintBtn").disabled=true;$("hintBtn").textContent=`💡 Maslahat (${hints})`;feedback("💡 "+clue,"");draw();beep(620)});
+$("newBtn").addEventListener("click",()=>{startGame();toast("Yangi o‘yin boshlandi")});
+$("refreshBtn").addEventListener("click",loadLeaderboard);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");sortMode=b.dataset.sort;loadLeaderboard()}));
+$("soundBtn").addEventListener("click",()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Ovoz":"🔇 Ovoz";if(sound)beep()});
+document.body.dataset.theme=localStorage.getItem("rt_theme")==="light"?"light":"";
+$("themeBtn").addEventListener("click",()=>{const light=document.body.dataset.theme!=="light";document.body.dataset.theme=light?"light":"";localStorage.setItem("rt_theme",light?"light":"dark")});
+loadLeaderboard();
+</script>
+<script>
+// ---------- Menyu ----------
+let currentGame="number";
+const HERO={
+  menu:["⚡ 2 ta o‘yin","O‘yinni","tanlang.","Mantiqni yoki xotirani sinab ko‘ring."],
+  number:["⚡ Mantiq va tezlik sinovi","Raqamni top.","Reytingda yuksal.","Kam urinish, tez vaqt. Natijang global jadvalda saqlanadi."],
+  memory:["🧠 Xotira sinovi","Rasmni ko‘r.","Nomini eslab qol.","Nechta rasmni eslab qola olasan?"]
+};
+function setHero(view){const [tag,a,b,text]=HERO[view];$("eyebrow").textContent=tag;$("heroA").textContent=a;$("heroB").textContent=b;$("heroText").textContent=text}
+function switchView(id,view){clearInterval(timer);finished=true;stopMemory();["menu","loginPanel","app","memApp"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("menuBtn").classList.toggle("hidden",id==="menu");setHero(view)}
+function showMenu(){switchView("menu","menu")}
+function showLogin(game){currentGame=game;switchView("loginPanel",game);$("username").focus()}
+function openGame(game,startNow){
+  if(!username)return showLogin(game);
+  currentGame=game;
+  if(game==="number"){switchView("app",game);$("playerLabel").textContent="O‘YINCHI: "+username;stats();renderProgress();startNow?startGame():waitStart()}
+  else{switchView("memApp",game);$("memPlayer").textContent="O‘YINCHI: "+username;resetMemory();loadMemoryBoard()}
+}
+
+// ---------- Xotira o‘yini ----------
+// Har bir qator: rasm, keyin qabul qilinadigan nomlar. Yangi rasm shu yerga qo‘shiladi.
+const ITEMS=[
+["📱","telefon","smartfon"],["🚗","mashina","moshina","avtomobil"],["🐶","it","kuchuk","kuchukcha"],["🐱","mushuk","mushukcha"],
+["🐘","fil"],["🦁","sher","arslon"],["🐰","quyon"],["🐻","ayiq"],["🐵","maymun"],["🐟","baliq"],["🐍","ilon"],["🐢","toshbaqa"],
+["🐴","ot"],["🐮","sigir","mol"],["🐑","qo‘y","qo‘zi"],["🦒","jirafa"],["🐧","pingvin"],["🦋","kapalak"],["🍎","olma"],["🍌","banan"],
+["🍉","tarvuz"],["🍇","uzum"],["🥕","sabzi"],["📕","kitob"],["⏰","soat","budilnik"],["🔑","kalit"],["✏️","qalam"],["✂️","qaychi"],
+["👓","ko‘zoynak"],["☂️","soyabon","zontik"],["⚽","to‘p","koptok"],["✈️","samolyot"],["🚲","velosiped","velik"],["🚂","poyezd","poezd"],
+["🚢","kema"],["📺","televizor","tv"],["💻","noutbuk","kompyuter","laptop"],["🎸","gitara"],["🏠","uy"],["🌳","daraxt"],
+["🌹","gul","atirgul"],["☀️","quyosh"],["⭐","yulduz"],["💡","lampochka","chiroq","lampa"],["🚪","eshik"],["🪑","stul","kursi"]
+];
+const SHOW_SECONDS=5,MAX_LEVEL=20,MEM_URL=`${SUPABASE_URL}/rest/v1/memory_scores`;
+let deck=[],level=0,memTick=null;
+const norm=t=>t.toLowerCase().replace(/[‘’ʻʼ'`´]/g,"").replace(/\s+/g," ").trim();
+function stopMemory(){clearInterval(memTick);memTick=null}
+function memSay(text,type=""){$("memFeedback").textContent=text;$("memFeedback").className="feedback "+type}
+function card(emoji,name,type=""){const d=document.createElement("div");d.className="mem-card";d.textContent=emoji;if(name){const s=document.createElement("small");s.textContent=name;if(type)s.style.color=`var(--${type})`;d.appendChild(s)}return d}
+function renderMemXp(){renderProgress();$("memXp").textContent=$("rankName").textContent+" · "+getProgress().xp+" XP"}
+function resetMemory(){
+  stopMemory();deck=[];level=0;
+  $("memPictures").replaceChildren();$("memForm").classList.add("hidden");
+  $("memStart").classList.remove("hidden");$("memStart").textContent="▶ Boshlash";
+  $("memLevel").textContent="1-BOSQICH";memSay("Tayyormisiz?");renderMemXp();
+}
+function startMemory(){
+  resetMemory();
+  const pool=[...ITEMS];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  deck=pool.slice(0,MAX_LEVEL);$("memStart").classList.add("hidden");nextLevel();
+}
+function nextLevel(){
+  level++;$("memLevel").textContent=level+"-BOSQICH";$("memForm").classList.add("hidden");
+  $("memPictures").replaceChildren(...deck.slice(0,level).map(item=>card(item[0])));
+  let left=SHOW_SECONDS;memSay(`Eslab qoling: ${left}`);
+  memTick=setInterval(()=>{if(--left>0)memSay(`Eslab qoling: ${left}`);else{stopMemory();askNames()}},1000);
+}
+function askNames(){
+  $("memPictures").replaceChildren(...deck.slice(0,level).map(()=>card("❓")));
+  $("memInputs").replaceChildren(...deck.slice(0,level).map((_,i)=>{const el=document.createElement("input");el.className="input";el.maxLength=20;el.autocomplete="off";el.autocapitalize="off";el.spellcheck=false;el.placeholder=`${i+1}-nom`;el.setAttribute("aria-label",`${i+1}-nom`);return el}));
+  $("memForm").classList.remove("hidden");memSay("Nomlarini yozing. Tartibi muhim emas.");
+  $("memInputs").querySelector("input").focus();
+}
+$("memForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("memForm").classList.contains("hidden"))return;
+  const inputs=[...$("memInputs").querySelectorAll("input")],empty=inputs.find(i=>!norm(i.value));
+  if(empty){empty.focus();memSay("Hamma katakni to‘ldiring.","bad");return}
+  const missed=deck.slice(0,level);
+  inputs.forEach(input=>{const i=missed.findIndex(item=>item.slice(1).some(n=>norm(n)===norm(input.value)));if(i>=0)missed.splice(i,1)});
+  if(missed.length)return finishMemory(level-1,missed);
+  beep(780,.15);
+  if(level===MAX_LEVEL)return finishMemory(level,[]);
+  $("memForm").classList.add("hidden");memSay("✅ To‘g‘ri! Keyingi bosqich...","good");
+  memTick=setTimeout(nextLevel,1200);
+});
+async function finishMemory(score,missed){
+  $("memForm").classList.add("hidden");
+  $("memPictures").replaceChildren(...deck.slice(0,level).map(item=>card(item[0],item[1],missed.includes(item)?"red":"green")));
+  $("memStart").classList.remove("hidden");$("memStart").textContent="↻ Qayta o‘ynash";
+  if(missed.length){beep(180);memSay(`O‘yin tugadi. Natijangiz: ${score} ta rasm.`,"bad")}
+  else{confetti();memSay(`🏆 Ajoyib! ${score} ta rasmning hammasini esladingiz!`,"good")}
+  if(!score)return;
+  const p=getProgress();p.xp+=score*10;localStorage.setItem("rt_progress",JSON.stringify(p));renderMemXp();toast(`+${score*10} XP qo‘shildi! ✨`);
+  try{
+    const r=await fetch(MEM_URL,{method:"POST",headers:apiHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({username,level:score})});
+    if(!r.ok)throw Error(r.status);
+    await loadMemoryBoard();
+  }catch(e){$("memStatus").textContent="Natija saqlanmadi. Supabase sozlamasini tekshiring."}
+}
+async function loadMemoryBoard(){
+  $("memStatus").textContent="Yuklanmoqda...";
+  try{
+    const r=await fetch(`${MEM_URL}?select=username,level&order=level.desc,created_at.asc&limit=100`,{headers:apiHeaders()});
+    if(!r.ok)throw Error(r.status);
+    const seen=new Set(),top=(await r.json()).filter(s=>!seen.has(s.username.toLowerCase())&&seen.add(s.username.toLowerCase())).slice(0,20);
+    $("memBoard").replaceChildren(...top.map((s,i)=>{const tr=document.createElement("tr");[i+1,s.username,s.level].forEach(v=>{tr.insertCell().textContent=v});return tr}));
+    $("memStatus").textContent=top.length?"":"Birinchi natijani sen kirit!";
+  }catch(e){$("memStatus").textContent="Reyting yuklanmadi. Supabase’da memory_scores jadvali borligini tekshiring."}
+}
+$("pickNumber").addEventListener("click",()=>openGame("number",false));
+$("pickMemory").addEventListener("click",()=>openGame("memory"));
+$("menuBtn").addEventListener("click",showMenu);
+$("memStart").addEventListener("click",startMemory);
+$("memRename").addEventListener("click",()=>showLogin("memory"));
+showMenu();
+</script>
+</body>
+</html>
